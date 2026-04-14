@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth0 Express Demo</title>
+    <style>
+      body {
+        margin: 2rem;
+        font-family: Segoe UI, Arial, sans-serif;
+        line-height: 1.5;
+      }
+      .card {
+        max-width: 760px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+      }
+      .actions a {
+        margin-right: 1rem;
+      }
+      pre {
+        background: #f7f7f7;
+        padding: 0.75rem;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Auth0 Login Flow (Express)</h1>
+
+      <% if (!isAuthenticated) { %>
+        <p>Status: Logged out</p>
+        <div class="actions">
+          <a href="/login">Log in</a>
+        </div>
+      <% } else { %>
+        <p>Status: Logged in</p>
+        <div class="actions">
+          <a href="/profile">View profile (JSON)</a>
+          <a href="/logout">Log out</a>
+        </div>
+        <h2>User Claims</h2>
+        <pre><%= JSON.stringify(user, null, 2) %></pre>
+      <% } %>
+    </div>
+  </body>
+</html>
