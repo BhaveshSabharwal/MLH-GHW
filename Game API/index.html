@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Clout Quest is a fast-paced trivia game powered by the Open Trivia DB API." />
+    <title>Clout Quest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <main class="app-shell">
+      <section class="hero panel">
+        <div class="hero-copy">
+          <p class="eyebrow">API-powered chaos</p>
+          <h1>Clout Quest</h1>
+          <p class="lede">
+            A neon trivia sprint where your answers build the drip, the streak, and the score.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">Timer</span>
+            <strong id="timer">60s</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Streak</span>
+            <strong id="streak">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="game panel">
+        <div class="game-topbar">
+          <div>
+            <p class="status-label">Current run</p>
+            <h2 id="questionCount">Press start to load the deck</h2>
+          </div>
+          <div class="pill" id="difficultyPill">API trivia</div>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question-card">
+          <p class="question-category" id="category">Waiting for the vibe</p>
+          <h3 id="questionText">This is where the question will land.</h3>
+          <div class="answer-grid" id="answerGrid"></div>
+        </div>
+
+        <div class="feedback-row">
+          <p id="feedback">Trivia deck ready. Hit start when you are.</p>
+          <button class="secondary-button" id="nextButton" type="button" disabled>Next</button>
+        </div>
+      </section>
+
+      <section class="control-bar panel">
+        <div>
+          <p class="status-label">How it works</p>
+          <p class="control-copy">
+            You get 60 seconds and a live trivia deck from Open Trivia DB. Correct answers chain the combo and boost your score.
+          </p>
+        </div>
+        <div class="controls">
+          <button class="primary-button" id="startButton" type="button">Start Run</button>
+          <button class="secondary-button" id="resetButton" type="button">Run It Back</button>
+        </div>
+      </section>
+    </main>
+
+    <div class="overlay show" id="startOverlay">
+      <div class="overlay-card panel">
+        <p class="eyebrow">Ready to lock in?</p>
+        <h2>Clout Quest</h2>
+        <p>
+          Tap start, answer fast, and keep the streak alive. If the API is having a moment, the game swaps in backup questions so the run keeps moving.
+        </p>
+        <button class="primary-button" id="overlayStartButton" type="button">Start the chaos</button>
+      </div>
+    </div>
+
+    <div class="overlay" id="resultOverlay" aria-hidden="true">
+      <div class="overlay-card panel">
+        <p class="eyebrow">Run complete</p>
+        <h2 id="resultTitle">Main character energy.</h2>
+        <p id="resultSummary"></p>
+        <div class="result-grid">
+          <div>
+            <span class="stat-label">Final Score</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div>
+            <span class="stat-label">Accuracy</span>
+            <strong id="finalAccuracy">0%</strong>
+          </div>
+          <div>
+            <span class="stat-label">Best Streak</span>
+            <strong id="finalStreak">0</strong>
+          </div>
+        </div>
+        <button class="primary-button" id="playAgainButton" type="button">Run it back</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "clout-quest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A neon trivia game powered by the Open Trivia DB API.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
