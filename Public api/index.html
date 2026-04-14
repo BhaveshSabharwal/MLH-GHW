@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Weather App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Weather Lookup</h1>
+      <p class="subtitle">Enter a city to view the current weather.</p>
+
+      <form id="weather-form" class="search" autocomplete="off">
+        <input
+          id="location-input"
+          type="text"
+          placeholder="e.g., London"
+          aria-label="Location"
+          required
+        />
+        <button type="submit">Get Weather</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="weather-card" class="card hidden" aria-live="polite">
+        <h2 id="city-name"></h2>
+        <p id="temp"></p>
+        <p id="desc"></p>
+        <p id="humidity"></p>
+        <p id="wind"></p>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
