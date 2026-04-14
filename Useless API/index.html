@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Procrastinator 3000</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card">
+        <p class="eyebrow">Useless Invention</p>
+        <h1>The Procrastinator 3000</h1>
+        <p class="subtitle">
+          Type any task. A completely unreliable AI oracle will decide if you should do it now.
+        </p>
+
+        <label for="taskInput">Task you are avoiding</label>
+        <div class="input-row">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Example: Finish my assignment"
+            maxlength="120"
+          />
+          <button id="decideBtn">Decide My Fate</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite">
+          Waiting for your life choices...
+        </p>
+
+        <article class="result" id="resultCard" hidden>
+          <h2 id="taskDisplay"></h2>
+          <p id="verdict" class="verdict"></p>
+          <img id="reactionGif" alt="Oracle reaction gif" />
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
